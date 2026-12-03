@@ -20,6 +20,12 @@
 #include <assert.h>
 
 #define MAX_ARGS_LEN 4096
+#ifndef VM_CPUS
+#define VM_CPUS 4
+#endif
+#ifndef VM_RAM_MIB
+#define VM_RAM_MIB 4096
+#endif
 #ifndef MAX_PATH
 #define MAX_PATH 4096
 #endif
@@ -242,8 +248,8 @@ int main(int argc, char *const argv[])
         return -1;
     }
 
-    // Configure the number of vCPUs (1) and the amount of RAM (512 MiB).
-    if (err = krun_set_vm_config(ctx_id, 4, 4096)) {
+    // Allow correctness checks at different sizes without changing the defaults.
+    if (err = krun_set_vm_config(ctx_id, VM_CPUS, VM_RAM_MIB)) {
         errno = -err;
         perror("Error configuring the number of vCPUs and/or the amount of RAM");
         return -1;
